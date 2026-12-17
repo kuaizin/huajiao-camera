@@ -50,7 +50,7 @@ public final class PrivacyGate {
             "https://donghuajiao-updater.app.workbuddy.host/privacy.html?sharecode=OXTWAQXJ34";
 
     /** 开发者联系邮箱（隐私政策里的投诉与联系渠道）。 */
-    public static final String CONTACT_EMAIL = "donghuajiao@example.com";
+    public static final String CONTACT_EMAIL = "kuaizi.n@gmail.com";
 
     private PrivacyGate() {
     }

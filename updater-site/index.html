@@ -60,9 +60,22 @@
 
 <h2>最新版本</h2>
 <div class="latest">
-  <span class="ver">v2.4</span>
-  <div class="vname">修复 v2.3 启动闪退 · 设置菜单全界面可用 · 「我的」视频可多选删除 · 拍摄页两个红钮合并成一个快门</div>
+  <span class="ver">v2.5</span>
+  <div class="vname">隐私联系邮箱补全为真实邮箱 · 版本号同步 2.5（功能同 v2.4）</div>
   <div class="vdate">2026-12-18</div>
+  <ul class="notes">
+    <li><b>隐私政策与权限说明的联系邮箱已补全</b>：原来占位的 contact@example.com 全部换成真实可用邮箱 <b>kuaizi.n@gmail.com</b>，线上隐私政策页（privacy.html）、权限使用说明页（permissions.html）和 App 内展示的隐私政策正文同步更新；应用商店与隐私政策里填写的联系邮箱保持一致</li>
+    <li><b>其余与 v2.4 完全一致</b>：包含 v2.4 对 v2.3 启动闪退的修复（底部导航中间格字段类型）、设置菜单所有界面可用、「我的」视频多选与删除、拍摄页快门与底部导航中间键合二为一、首页 12 张真实动画胶封面墙</li>
+    <li><b>升级建议</b>：已装任意旧版的用户直接安装本版覆盖即可，包名不变、数据保留</li>
+  </ul>
+  <a class="btn" href="app.apk">下载 v2.5</a>
+  <a class="btn ghost" href="versions/v2.5.apk">备用直链</a>
+</div><div class="tip">安装时系统会提示「允许安装未知应用」，允许一次即可。之后 App 每次启动都会自动检查新版本并提示安装。</div>
+
+<h2>历史版本</h2>
+
+<div class="v">
+  <div class="head"><span class="tag">v2.4</span><span class="vname">修复 v2.3 启动闪退 · 设置菜单全界面可用 · 「我的」视频可多选删除 · 拍摄页两个红钮合并成一个快门</span><span class="vdate">2026-12-18</span></div>
   <ul class="notes">
     <li><b>修复 v2.3 启动闪退</b>：v2.3 把底部导航中间格从 LinearLayout 改成 FrameLayout 后，代码里对应字段的类型没跟着改，启动绑定界面时抛 <code>ClassCastException</code> 直接闪退。现已改为 FrameLayout，并在 Pixel 7（Android 17）上实测冷启动、首页 / 拍摄 / 我的三页切换、右上角菜单、多选删除确认框全部正常；<b>已装 v2.3 的用户请直接升级本版覆盖</b></li>
     <li><b>设置菜单在所有界面都能打开</b>：右上角菜单按钮固定在页面最上层，首页、拍摄页、「我的」、动画胶详情页和回看播放时都显示，不用先切回拍摄页；设置 / 诊断 / 使用帮助 / 检查更新 / 隐私政策 / 权限说明 / 关于随时可点（录制中仍不会弹出，避免误触）</li>
@@ -72,12 +85,8 @@
     <li><b>顺带包含上一版改动</b>：拍摄页底部导航中间的「拍摄」格就是快门本体（红圈白边，显示「拍摄」/ 录制时「停止」），不再和独立快门上下并排出现两个红圈；相机未就绪或未授权时快门变灰；回看缩略图条贴在导航栏上方</li>
     <li>其余与 v2.1 一致：首页 12 张真实动画胶封面墙、点封面看详情、我的页统计与拍摄记录、整圆 / 半圆 / 四分之一圆取景；包名不变，老用户原地升级</li>
   </ul>
-  <a class="btn" href="app.apk">下载 v2.4</a>
-  <a class="btn ghost" href="versions/v2.4.apk">备用直链</a>
-</div><div class="tip">安装时系统会提示「允许安装未知应用」，允许一次即可。之后 App 每次启动都会自动检查新版本并提示安装。</div>
-
-<h2>历史版本</h2>
-
+  <a class="btn ghost" href="versions/v2.4.apk">下载 v2.4</a>
+</div>
 <div class="v">
   <div class="head"><span class="tag">v2.1</span><span class="vname">动画胶封面墙新增 4 张迪士尼动画胶：玩具总动员 · 魔发奇缘 · 冰雪奇缘 · 狮子王</span><span class="vdate">2026-12-18</span></div>
   <ul class="notes">

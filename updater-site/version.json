@@ -1,9 +1,16 @@
 {
-  "versionCode": 37,
-  "versionName": "2.4",
-  "note": "2.4：修复 v2.3 启动闪退（navCapture 字段类型 FrameLayout）；设置菜单所有界面显示；「我的」视频支持多选与删除（二次确认）；拍摄页底部导航中间键与快门合二为一。",
+  "versionCode": 38,
+  "versionName": "2.5",
+  "note": "2.5：隐私政策与权限说明联系邮箱改为真实邮箱 kuaizi.n@gmail.com、版本号同步 2.5；其余功能同 2.4（修复 v2.3 启动闪退、设置菜单全界面、我的视频多选删除、快门合并）。",
   "url": "app.apk",
   "history": [
+    {
+      "versionCode": 38,
+      "versionName": "2.5",
+      "date": "2026-12-18",
+      "note": "隐私联系邮箱补全为 kuaizi.n@gmail.com；版本号同步 2.5；含 v2.4 闪退修复",
+      "file": "versions/v2.5.apk"
+    },
     {
       "versionCode": 37,
       "versionName": "2.4",

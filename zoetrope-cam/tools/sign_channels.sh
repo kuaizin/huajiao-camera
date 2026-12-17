@@ -52,12 +52,12 @@ echo "[1/2] myapp 变体（应用签名密钥）"
 sign "$OUT/myapp/debug/app-myapp-debug.apk" \
      "$OUT/myapp/debug/app-myapp-signed.apk" \
      "$APP_KS" "$APP_ALIAS" "$APP_PASS"
-cp -f "$OUT/myapp/debug/app-myapp-signed.apk" "$DIST/画胶相机_v2.4_myapp.apk"
+cp -f "$OUT/myapp/debug/app-myapp-signed.apk" "$DIST/画胶相机_v2.5_myapp.apk"
 
 echo "[2/2] play 变体（上传密钥）"
 sign "$OUT/play/debug/app-play-debug.apk" \
      "$OUT/play/debug/app-play-signed.apk" \
      "$UPLOAD_KS" "$UPLOAD_ALIAS" "$UPLOAD_PASS"
-cp -f "$OUT/play/debug/app-play-signed.apk" "$DIST/画胶相机_v2.4_play_测试安装.apk"
+cp -f "$OUT/play/debug/app-play-signed.apk" "$DIST/画胶相机_v2.5_play_测试安装.apk"
 
 echo "完成。"
