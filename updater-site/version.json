@@ -1,14 +1,15 @@
 {
-  "versionCode": 36,
-  "versionName": "2.3",
-  "note": "2.3：设置菜单在所有界面显示；「我的」视频支持多选与删除（含二次确认和系统删除确认）；拍摄页底部导航中间键与快门按钮合二为一（v2.2 改动一并上线）。",
+  "versionCode": 37,
+  "versionName": "2.4",
+  "note": "2.4：修复 v2.3 启动闪退（navCapture 字段类型 FrameLayout）；设置菜单所有界面显示；「我的」视频支持多选与删除（二次确认）；拍摄页底部导航中间键与快门合二为一。",
   "url": "app.apk",
   "history": [
     {
-      "versionCode": 36,
-      "versionName": "2.3",
+      "versionCode": 37,
+      "versionName": "2.4",
       "date": "2026-12-18",
-      "note": "设置菜单全界面显示；我的视频多选/删除；拍摄页快门与底部中间键合并（含 v2.2）"
+      "note": "修复 v2.3 启动闪退；设置菜单全界面显示；我的视频多选/删除；拍摄页快门与底部中间键合并",
+      "file": "versions/v2.4.apk"
     },
     {
       "versionCode": 34,

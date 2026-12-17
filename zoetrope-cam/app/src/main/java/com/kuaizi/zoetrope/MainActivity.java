@@ -358,7 +358,8 @@ public class MainActivity extends ComponentActivity implements View.OnClickListe
     private ScrollView screenMine;
     private LinearLayout navBar;
     private LinearLayout navHome;
-    private LinearLayout navCapture;
+    /** v2.2 起 nav_capture 由 LinearLayout 改为 FrameLayout（内置 idle 外观 + 快门 btn 二选一）。 */
+    private FrameLayout navCapture;
     /** 导航栏中间格的「拍摄」常态外观（相机图标+文字）；拍摄页时让位给快门按钮 btn。 */
     private LinearLayout navCaptureIdle;
     private LinearLayout navMine;
