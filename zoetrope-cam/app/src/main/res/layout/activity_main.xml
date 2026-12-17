@@ -107,25 +107,17 @@
             android:src="@android:drawable/ic_menu_more"
             android:tint="#FFFFFF" />
 
-        <Button
-            android:id="@+id/btn"
-            android:layout_width="88dp"
-            android:layout_height="88dp"
-            android:layout_alignParentBottom="true"
-            android:layout_centerHorizontal="true"
-            android:layout_marginBottom="84dp"
-            android:background="@drawable/round_btn"
-            android:text="拍摄"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp" />
+        <!-- v2.2：原先这里另有一颗独立的大快门按钮，和底部导航中间的「拍摄」并排出现、
+             两个红圈挨着，既重复又难看。现在拍摄键本体并入底部导航中间那一格（nav_capture 里的 btn），
+             这里不再放按钮，回看条直接压在底部导航上方。 -->
 
         <!-- 回看条：拍完的缩略图排成一排，点一下就能在 App 内播放 -->
         <HorizontalScrollView
             android:id="@+id/replay_bar"
             android:layout_width="match_parent"
             android:layout_height="72dp"
-            android:layout_above="@id/btn"
-            android:layout_marginBottom="14dp"
+            android:layout_alignParentBottom="true"
+            android:layout_marginBottom="78dp"
             android:paddingLeft="12dp"
             android:paddingRight="12dp"
             android:scrollbars="none"
@@ -677,36 +669,64 @@
                 android:textSize="10.5sp" />
         </LinearLayout>
 
-        <LinearLayout
+        <!-- 中间一格：不在拍摄页时是「拍摄」导航项；切到拍摄页后，这一格就是快门按钮本体
+             （同一个红圈白边按钮，显示「拍摄 / 停止」），不再另外画一个快门。 -->
+        <FrameLayout
             android:id="@+id/nav_capture"
             android:layout_width="0dp"
             android:layout_height="64dp"
             android:layout_weight="1"
             android:background="?android:attr/selectableItemBackground"
             android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingTop="4dp">
+            android:focusable="true">
 
-            <ImageView
-                android:id="@+id/nav_capture_icon"
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:background="@drawable/nav_capture_bg"
+            <LinearLayout
+                android:id="@+id/nav_capture_idle"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="4dp">
+
+                <ImageView
+                    android:id="@+id/nav_capture_icon"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/nav_capture_bg"
+                    android:contentDescription="拍摄"
+                    android:padding="9dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_nav_camera" />
+
+                <TextView
+                    android:id="@+id/nav_capture_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="拍摄"
+                    android:textColor="#7C8696"
+                    android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btn"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:layout_gravity="center"
+                android:background="@drawable/shutter_btn"
                 android:contentDescription="拍摄"
-                android:padding="9dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_nav_camera" />
-
-            <TextView
-                android:id="@+id/nav_capture_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingLeft="0dp"
+                android:paddingTop="0dp"
+                android:paddingRight="0dp"
+                android:paddingBottom="0dp"
                 android:text="拍摄"
-                android:textSize="10.5sp" />
-        </LinearLayout>
+                android:textColor="@color/shutter_text"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </FrameLayout>
 
         <LinearLayout
             android:id="@+id/nav_mine"

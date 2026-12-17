@@ -359,6 +359,8 @@ public class MainActivity extends ComponentActivity implements View.OnClickListe
     private LinearLayout navBar;
     private LinearLayout navHome;
     private LinearLayout navCapture;
+    /** 导航栏中间格的「拍摄」常态外观（相机图标+文字）；拍摄页时让位给快门按钮 btn。 */
+    private LinearLayout navCaptureIdle;
     private LinearLayout navMine;
     private ImageView navHomeIcon;
     private ImageView navCaptureIcon;
@@ -2297,7 +2299,9 @@ public class MainActivity extends ComponentActivity implements View.OnClickListe
         }
         replayOverlay.setVisibility(View.GONE);
         if (navBar != null) navBar.setVisibility(View.VISIBLE);
-        if (btn != null) btn.setVisibility(View.VISIBLE);
+        // v2.2：快门按钮就是导航栏中间格，不能再无条件显示。
+        // 如果在「我的」页打开回看，关闭后仍应停在「我的」，中间格还是普通导航项。
+        updateNavState();
         // 把底部缩略图条还回来。
         // v1.20 修：以前播放时把缩略图条藏了，关闭后没还回去，
         // 于是「拍完 → 回看 → 关闭」走一圈下来，缩略图条就永远消失了。
@@ -3664,6 +3668,7 @@ public class MainActivity extends ComponentActivity implements View.OnClickListe
         navBar = findViewById(R.id.nav_bar);
         navHome = findViewById(R.id.nav_home);
         navCapture = findViewById(R.id.nav_capture);
+        navCaptureIdle = findViewById(R.id.nav_capture_idle);
         navMine = findViewById(R.id.nav_mine);
         navHomeIcon = findViewById(R.id.nav_home_icon);
         navCaptureIcon = findViewById(R.id.nav_capture_icon);
@@ -3806,6 +3811,16 @@ public class MainActivity extends ComponentActivity implements View.OnClickListe
         if (navMineLabel != null) navMineLabel.setTextColor(currentTab == TAB_MINE ? hi : dim);
         if (navCaptureLabel != null) {
             navCaptureLabel.setTextColor(currentTab == TAB_CAMERA ? hi : dim);
+        }
+        // v2.2 底部中间格二合一：
+        //   · 拍摄页 → 显示快门按钮本体（带「拍摄 / 停止」文字），直接按就是开拍/停止；
+        //   · 其他页 → 显示普通「拍摄」导航项（红白相机图标 + 文字），点了切到拍摄页。
+        boolean onCamera = currentTab == TAB_CAMERA;
+        if (navCaptureIdle != null) {
+            navCaptureIdle.setVisibility(onCamera ? View.GONE : View.VISIBLE);
+        }
+        if (btn != null) {
+            btn.setVisibility(onCamera ? View.VISIBLE : View.GONE);
         }
     }
 
@@ -4078,10 +4093,15 @@ public class MainActivity extends ComponentActivity implements View.OnClickListe
         mp.rightMargin = dp(12);
         menuBtn.setLayoutParams(mp);
 
-        // v2.0：拍摄键上移，给底部三键导航（64dp）让位
-        RelativeLayout.LayoutParams bp = (RelativeLayout.LayoutParams) btn.getLayoutParams();
-        bp.bottomMargin = dp(64 + 14) + bottomInset;
-        btn.setLayoutParams(bp);
+        // v2.2：快门按钮已并入底部导航中间格（是 nav_bar 的子视图、不是本 RelativeLayout 的直接子视图），
+        // 不能再操作它的 RelativeLayout.LayoutParams；改为把回看条压在导航栏上方。
+        if (replayBar != null) {
+            RelativeLayout.LayoutParams rp =
+                    (RelativeLayout.LayoutParams) replayBar.getLayoutParams();
+            rp.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM, RelativeLayout.TRUE);
+            rp.bottomMargin = dp(64 + 12) + bottomInset;
+            replayBar.setLayoutParams(rp);
+        }
 
         // 取景框的提示文字要排在状态栏下面，别压住时间/电量
         if (guideOverlay != null) {

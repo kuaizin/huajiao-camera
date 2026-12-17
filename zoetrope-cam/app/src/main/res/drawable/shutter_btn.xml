@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 相机还没就绪 / 无权限 / 未同意隐私政策：灰掉，别让人以为能按 -->
+    <item android:state_enabled="false">
+        <shape android:shape="oval">
+            <solid android:color="#4A5160" />
+            <stroke android:width="3dp" android:color="#A7AEBB" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/record_red" />
+            <stroke android:width="3dp" android:color="#FFFFFF" />
+        </shape>
+    </item>
+</selector>
