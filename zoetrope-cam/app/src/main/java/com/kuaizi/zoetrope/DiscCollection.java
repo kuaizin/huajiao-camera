@@ -8,7 +8,7 @@ package com.kuaizi.zoetrope;
  *
  * <p>这里只收录真实发行过的动画胶，封面均为唱片公司 / 官方渠道 / 零售商的
  * 真实产品照片（不是绘制或生成的示意图），放在 {@code res/drawable-nodpi/cover_*.jpg}。
- * 图片与资料核对日期：2026-12-17。
+ * 图片与资料核对日期：2026-12-18。
  */
 final class DiscCollection {
 
@@ -51,6 +51,76 @@ final class DiscCollection {
     static final String SECTION_HINT = "点封面看详细介绍";
 
     static final Item[] ITEMS = new Item[]{
+
+            new Item(
+                    "玩具总动员：飞向宇宙，浩瀚无垠",
+                    "Toy Story: Songs to Infinity and Beyond (Zoetrope Picture Disc)",
+                    "2025 · 30 周年 · Walt Disney Records · 33⅓ 转",
+                    R.drawable.cover_toystory,
+                    "为纪念《玩具总动员》上映 30 周年，Walt Disney Records 于 2025 年推出这张"
+                            + "30 周年限量 Zoetrope 画胶（欧洲 6 月 20 日、北美 7 月 18 日），折页封套附印刷内袋。"
+                            + "全碟 9 首歌均出自 Randy Newman 之手，横跨系列四部电影："
+                            + "〈You've Got a Friend in Me〉〈Strange Things〉〈I Will Go Sailing No More〉、"
+                            + "Sarah McLachlan〈When She Loved Me〉、Riders in the Sky〈Woody's Roundup〉、"
+                            + "Gipsy Kings〈You've Got a Friend in Me (Para El Buzz Español)〉、"
+                            + "〈We Belong Together〉〈I Can't Let You Throw Yourself Away〉"
+                            + "与 Chris Stapleton〈The Ballad of the Lonesome Cowboy〉。"
+                            + "封套用上珍贵概念图与新绘插画，盘心是皮克斯 Luxo Jr. 小球标志。",
+                    "A 面盘心是一颗红色五角星，外圈红黄蓝同心圆里排满胡迪、巴斯光年、牧羊女等角色；"
+                            + "B 面换成紫色盘面，巴斯光年一圈圈向外排开。转起来时，玩具们像沿着圆环一起出动。"
+                            + "官方建议用手机 30fps 拍摄就能看到动画。",
+                    "A 面红黄亮色多、B 面紫底偏暗，拍之前把曝光点放在盘心亮色环上；"
+                            + "整圆取景 + 30fps 锁相档先试，再切 60fps 对比。"),
+
+            new Item(
+                    "魔发奇缘",
+                    "Songs from Tangled (Zoetrope Picture Disc) · 15 周年",
+                    "2025 · 15 周年 · Walt Disney Records · 33⅓ 转",
+                    R.drawable.cover_tangled,
+                    "迪士尼第 50 部动画长片《魔发奇缘》迎来上映 15 周年，Walt Disney Records 于 2025 年 8 月 29 日"
+                            + "推出这张特别收藏版 Zoetrope 画胶，折页封套内附概念图与内袋插画。"
+                            + "收录 Alan Menken 作曲、Glenn Slater 作词的 9 首原声：Mandy Moore〈When Will My Life Begin?〉"
+                            + "及两段 Reprise、Donna Murphy〈Mother Knows Best〉及 Reprise、群星〈I've Got a Dream〉、"
+                            + "Mandy Moore 与 Zachary Levi 对唱〈I See the Light〉、〈Healing Incantation〉，"
+                            + "以及 Grace Potter 的片尾曲〈Something That I Want〉。盘面动画由 Drew Tetz 设计。",
+                    "A 面盘心是粉紫色太阳徽记，橙粉色同心圆里排满乐佩、弗林·莱德等角色画面；"
+                            + "B 面是紫金色的天灯场景，金色太阳居中、四周一圈圈排满天灯——"
+                            + "转起来像整片灯海在夜空里缓缓升起。",
+                    "天灯面是深紫配金点，关掉顶灯用侧光，别让金色反光糊成一片；"
+                            + "整圆取景，60fps 连续档和 30fps 锁相档都值得试。另一面橙金色调偏暖，曝光压低一点。"),
+
+            new Item(
+                    "冰雪奇缘",
+                    "Frozen: The Songs (Zoetrope Picture Disc) · 10 周年",
+                    "2023 · 10 周年 · Walt Disney Records · 33⅓ 转",
+                    R.drawable.cover_frozen,
+                    "为庆祝《冰雪奇缘》上映 10 周年，Walt Disney Records 推出这张 10 周年纪念 Zoetrope 画胶"
+                            + "（封套贴纸写着「Disney FROZEN 10 Zoetrope Vinyl」）。"
+                            + "收录片中 9 首歌：Cast〈Frozen Heart〉、Kristen Bell 等〈Do You Want to Build a Snowman?〉、"
+                            + "Idina Menzel 与 Kristen Bell〈For the First Time in Forever〉、〈Love Is an Open Door〉、"
+                            + "Idina Menzel〈Let It Go〉、Jonathan Groff〈Reindeer(s) Are Better Than People〉、"
+                            + "Josh Gad〈In Summer〉、〈For the First Time in Forever (Reprise)〉、〈Fixer Upper〉，"
+                            + "以及 Demi Lovato 演唱的〈Let It Go〉单曲版；词曲均由 Kristen Anderson-Lopez 与 Robert Lopez 创作。",
+                    "深蓝底色上，盘面同心圆印着冰晶雪花与小像，中间夹着一圈明黄、橙色的暖色环。"
+                            + "唱片转起来，就像艾莎的冰雪魔法从盘心一圈圈绽开，冷蓝与暖橙形成强烈对比。",
+                    "盘面深蓝为主、暗部多，测光点放在亮色同心环或白色雪花上；"
+                            + "整圆取景 + 60fps 连续档，冰晶层次会更清楚。"),
+
+            new Item(
+                    "狮子王",
+                    "The Lion King (Original Motion Picture Soundtrack) · Zoetrope Picture Disc",
+                    "2024 · 30 周年 · Walt Disney Records · 33⅓ 转",
+                    R.drawable.cover_lionking,
+                    "为纪念 1994 年《狮子王》上映 30 周年，Walt Disney Records 于 2024 年 7 月 26 日推出这张"
+                            + "Zoetrope 画胶——官方称这是这部奥斯卡最佳原创配乐首次以 zoetrope 形式发行。"
+                            + "收录 Elton John 与 Tim Rice 创作的 5 首歌曲、Hans Zimmer 的配乐选段，"
+                            + "以及 Elton John 演唱的〈Circle of Life〉〈I Just Can't Wait to Be King〉"
+                            + "〈Can You Feel the Love Tonight (End Title)〉等。",
+                    "盘面由蓝、紫两色同心圆组成，盘心是红白色「The Lion King 30」周年标志；"
+                            + "内圈排满角色小像，外圈是非洲草原的叶片与纹样。"
+                            + "转起来时，像荣耀石上的日出一圈圈铺开。",
+                    "盘面蓝紫色调偏暗、细纹多，光线要足但避开直射反光；"
+                            + "整圆取景，先试 30fps 再试 60fps，挑锁相最顺的那一档。"),
 
             new Item(
                     "查理·布朗的圣诞节",
