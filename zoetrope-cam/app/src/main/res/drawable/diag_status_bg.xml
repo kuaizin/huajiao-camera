@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 诊断对话框的状态区底板：比弹窗底色略深一点，形成"状态卡片"的层次 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#2A2D33" />
+    <corners android:radius="12dp" />
+</shape>

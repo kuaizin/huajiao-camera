@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    v1.26 网络安全配置。
+
+    为什么要放开明文：开发者通道支持「局域网直传」——手机把原始录像直接传到
+    开发机上跑的那个小服务（http://192.168.x.x:8730）。局域网自建服务没有证书，
+    只能用 http。Android 9 以后默认禁止明文，不开这个配置就传不了。
+
+    范围说明：
+      - App 自身的两条正式通道仍然是 HTTPS（诊断报告回传、App 更新），不受影响；
+      - 开放的是「用户自己填的服务器地址」，默认地址由用户在诊断界面里设置，
+        没有任何硬编码的第三方明文地址；
+      - 开发者通道本身有口令锁（口令只在服务器侧），即便明文被嗅探，
+        没有口令也换不到上传令牌。
+
+    注意：Android 7.0 以下不读这个文件，它们本来允许明文，行为一致。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

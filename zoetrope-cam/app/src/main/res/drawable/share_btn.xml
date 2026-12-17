@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 分享按钮：回放层的主操作，用蓝色实心跟次要操作的深灰拉开层次。
+     蓝色在暗色视频背景上一眼能看见，也符合「分享＝链接」的通行配色。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#3B82F6" />
+    <corners android:radius="14dp" />
+</shape>

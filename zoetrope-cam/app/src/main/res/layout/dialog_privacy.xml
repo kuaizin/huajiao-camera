@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  隐私政策全文对话框的正文区。
+
+  用 ScrollView 包一层：政策全文比较长，小屏手机上必须能滚动，
+  否则底部条款（如何删除数据、撤回同意）会被截断看不到 ——
+  而这几条恰恰是审核最关心的。
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:maxHeight="420dp"
+    android:paddingLeft="20dp"
+    android:paddingRight="20dp"
+    android:paddingBottom="8dp"
+    android:scrollbars="vertical">
+
+    <TextView
+        android:id="@+id/privacy_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:lineSpacingExtra="4dp"
+        android:textColor="#E8E8E8" />
+</ScrollView>

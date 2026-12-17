@@ -1,0 +1,40 @@
+# ---------------------------------------------------------------------------
+# 白名单式忽略：工作区里默认全部忽略，只放行源码目录。
+# 防止临时文件、测试素材、构建产物、密钥或数据意外被提交。
+# ---------------------------------------------------------------------------
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/zoetrope-cam/
+!/updater-site/
+!/diag-server/
+
+# --- 构建产物与本机配置 ---
+zoetrope-cam/.gradle/
+zoetrope-cam/build/
+zoetrope-cam/app/build/
+zoetrope-cam/local.properties
+**/local.properties
+.gradle/
+build/
+
+# --- 签名密钥与口令：绝不入库，请离线备份 ---
+zoetrope-cam/keystore.properties
+zoetrope-cam/keystore/
+*.jks
+*.keystore
+*.aab
+
+# --- 工作区里的测试视频与预览截图 ---
+zoetrope-cam/*.mp4
+zoetrope-cam/*.png
+
+# --- 更新站：只保留页面源码，APK 由发布流程上传 ---
+updater-site/*.apk
+updater-site/versions/
+
+# --- 诊断站：只保留服务端代码，运行数据与口令文件不入库 ---
+diag-server/.dev-code.local
+diag-server/dev-secret.json
+diag-server/uploads/

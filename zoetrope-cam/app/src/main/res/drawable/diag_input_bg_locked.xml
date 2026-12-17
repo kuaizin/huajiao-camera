@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 口令输入框：描边用琥珀色提示这是密钥，不是普通输入 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#22252B" />
+    <stroke
+        android:width="1dp"
+        android:color="#8A6A1F" />
+    <corners android:radius="10dp" />
+    <padding
+        android:left="12dp"
+        android:top="0dp"
+        android:right="12dp"
+        android:bottom="0dp" />
+</shape>

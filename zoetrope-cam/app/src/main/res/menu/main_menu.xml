@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_settings"
+        android:title="设置" />
+    <item
+        android:id="@+id/action_guide"
+        android:title="取景框说明" />
+    <item
+        android:id="@+id/action_diag"
+        android:title="诊断与回传" />
+    <item
+        android:id="@+id/action_update"
+        android:title="检查更新" />
+    <!--
+      隐私相关入口。
+
+      商店审核要求 App 里有**常驻**的隐私政策入口（不能只在首次弹窗里出现），
+      并且会截这张入口页的图提交，所以隐私政策必须留在菜单里。
+
+      v1.31 起「同意隐私政策（重新启用）」与「撤回隐私同意」不再单独占菜单项，
+      两者整合进「隐私政策」页内，由页面按当前同意状态给出对应按钮：
+      未同意时显示「同意并继续」，已同意时显示「撤回同意」。
+    -->
+    <item
+        android:id="@+id/action_privacy"
+        android:title="隐私政策" />
+    <item
+        android:id="@+id/action_permission_note"
+        android:title="权限使用说明" />
+    <item
+        android:id="@+id/action_about"
+        android:title="关于" />
+</menu>

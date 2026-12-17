@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  应用宝（腾讯）商店版清单覆盖层。
+
+  与直连版的差异，以及原因：
+
+  1. 移除 REQUEST_INSTALL_PACKAGES
+     国内应用商店（含应用宝、华为、小米、OPPO、vivo）的审核规范普遍禁止
+     App 引导用户从商店以外渠道下载并安装自身更新包 —— 这属于「绕过商店
+     分发」的行为，是驳回理由里排在前列的一条。自更新功能在商店版里
+     改为跳转更新站网页，由用户自行决定。
+
+  2. 移除 ApkProvider
+     商店版不再下载外部 APK，本地内容提供者和安装权限一并去掉。
+
+  3. 关闭应用备份
+     诊断日志等运行数据不做云备份，也不在隐私声明里声称支持备份与迁移。
+
+  4. 明确国内渠道必需的能力
+     保留 FileProvider（回放层的「分享到社交平台」要靠它授权 content:// URI），
+     并把 queries 里声明的分享目标限定为国内常见应用，避免包可见性不足。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission
+        android:name="android.permission.REQUEST_INSTALL_PACKAGES"
+        tools:node="remove" />
+
+    <application
+        android:allowBackup="false"
+        tools:replace="android:allowBackup">
+
+        <provider
+            android:name=".ApkProvider"
+            tools:node="remove" />
+    </application>
+
+</manifest>

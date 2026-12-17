@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Play 商店版清单覆盖层。
+
+  与直连版的差异，以及原因：
+
+  1. 移除 REQUEST_INSTALL_PACKAGES
+     Google Play 政策规定，只有「发送/接收安装包」且「让用户发起安装」属于**核心功能**
+     的应用才能申请该权限。本应用的核心功能是拍摄动画胶视频，自更新属于附加功能，
+     不符合政策条件；不移除会在审核阶段被拒（可能直接下架）。
+
+  2. 移除 ApkProvider
+     商店版不再下载外部 APK，本地提供者和安装权限一并去掉。
+
+  3. 关闭应用备份
+     诊断日志等运行数据不做云备份，Data safety 表单里也不涉及备份与迁移。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission
+        android:name="android.permission.REQUEST_INSTALL_PACKAGES"
+        tools:node="remove" />
+
+    <application
+        android:allowBackup="false"
+        tools:replace="android:allowBackup">
+
+        <provider
+            android:name=".ApkProvider"
+            tools:node="remove" />
+    </application>
+
+</manifest>

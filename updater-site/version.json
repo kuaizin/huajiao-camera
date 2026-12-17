@@ -1,0 +1,239 @@
+{
+  "versionCode": 33,
+  "versionName": "2.0",
+  "note": "2.0 大版本：全新首页（动画胶介绍 + 知名动画胶封面墙，两列真实发行产品图，点封面看详情）；底部三键「首页 / 拍摄 / 我的」，打开软件先进首页；「我的」看昵称、设备与拍过的视频。",
+  "url": "app.apk",
+  "history": [
+    {
+      "versionCode": 33,
+      "versionName": "2.0",
+      "date": "2026-12-18",
+      "note": "全新首页 · 知名动画胶封面墙 · 底部三键「首页/拍摄/我的」· 我的页看视频",
+      "file": "versions/v2.0.apk"
+    },
+    {
+      "versionCode": 32,
+      "versionName": "1.31",
+      "date": "2026-12-17",
+      "note": "更名画胶相机 · 隐私菜单合并 · 修启动卡 5–10 秒（诊断日志上限）",
+      "file": "versions/v1.31.apk"
+    },
+    {
+      "versionCode": 31,
+      "versionName": "1.30",
+      "date": "2026-12-17",
+      "note": "半圆按钮图标右旋 90° · 弧朝右、弦在左，与取景框方向一致",
+      "file": "versions/v1.30.apk"
+    },
+    {
+      "versionCode": 30,
+      "versionName": "1.29",
+      "date": "2026-12-17",
+      "note": "模式按钮纵向居中靠右 · 详细信息改为长按显示",
+      "file": "versions/v1.29.apk"
+    },
+    {
+      "versionCode": 29,
+      "versionName": "1.28",
+      "date": "2026-12-17",
+      "note": "模式切换改为三个圆形图标按钮 · 三层同心圆图样",
+      "file": "versions/v1.28.apk"
+    },
+    {
+      "versionCode": 28,
+      "versionName": "1.27",
+      "date": "2026-12-17",
+      "note": "修复短快门「被取消就重试」死循环 · 降级档真正回到自动曝光",
+      "file": "versions/v1.27.apk"
+    },
+    {
+      "versionCode": 27,
+      "versionName": "1.26",
+      "date": "2026-12-17",
+      "note": "原文件回传通道 · 回传界面加开发者口令锁",
+      "file": "versions/v1.26.apk"
+    },
+    {
+      "versionCode": 26,
+      "versionName": "1.25",
+      "date": "2026-12-16",
+      "note": "修复部分手机黑屏 + 录制失败（帧率与本机能力对账）",
+      "file": "versions/v1.25.apk"
+    },
+    {
+      "versionCode": 25,
+      "versionName": "1.24",
+      "date": "2026-12-16",
+      "note": "60fps 连续动画档真跑起来了 · 纹样不再锁相不动",
+      "file": "versions/v1.24.apk"
+    },
+    {
+      "versionCode": 24,
+      "versionName": "1.23",
+      "date": "2026-12-16",
+      "note": "半圆 / 四分之一圆取景框各加两条同心弧，帮助定位",
+      "file": "versions/v1.23.apk"
+    },
+    {
+      "versionCode": 23,
+      "versionName": "1.22",
+      "date": "2026-12-16",
+      "note": "隐私政策补全 · 新增权限使用说明页 · 线上政策同步更新",
+      "file": "versions/v1.22.apk"
+    },
+    {
+      "versionCode": 22,
+      "versionName": "1.21",
+      "date": "2026-12-16",
+      "note": "隐私政策弹窗 · 同意前零收集 · 撤回同意与数据删除",
+      "file": "versions/v1.21.apk"
+    },
+    {
+      "versionCode": 21,
+      "versionName": "1.20",
+      "date": "2026-12-16",
+      "note": "拍完自动进回放 + 分享到社交平台（系统分享面板）",
+      "file": "versions/v1.20.apk"
+    },
+    {
+      "versionCode": 20,
+      "versionName": "1.19",
+      "date": "2026-12-16",
+      "note": "修诊断日志套娃膨胀 · 修落盘计数错位 · 修盘心十字画歪 · 回传自动重试 3 次 · 归档只留最近 8 个",
+      "file": "versions/v1.19.apk"
+    },
+    {
+      "versionCode": 19,
+      "versionName": "1.18",
+      "date": "2026-12-16",
+      "note": "框线对齐真实取景画面 + 视野算式补裁切系数 + 修模式按钮点不动",
+      "file": "versions/v1.18.apk"
+    },
+    {
+      "versionCode": 18,
+      "versionName": "1.17",
+      "date": "2026-12-16",
+      "note": "框线重画成唱片边缘的真实投影 · 盘心支持圆环/半圆环/虚线引线三种标记",
+      "file": "versions/v1.17.apk"
+    },
+    {
+      "versionCode": 17,
+      "versionName": "1.16",
+      "date": "2026-12-16",
+      "note": "框线重画：唱片边缘弧的真实投影 + 盘心三种标记方式",
+      "file": "versions/v1.16.apk"
+    },
+    {
+      "versionCode": 16,
+      "versionName": "1.15",
+      "date": "2026-12-15",
+      "note": "框线变成取景尺：满屏半圆 / 四分之一圆 + 自动焦段与距离计算",
+      "file": "versions/v1.15.apk"
+    },
+    {
+      "versionCode": 15,
+      "versionName": "1.14",
+      "date": "2026-12-15",
+      "note": "唱片框线：同心圆 + 54 格位刻度 + 三种圆心角 + 盘速计算",
+      "file": "versions/v1.14.apk"
+    },
+    {
+      "versionCode": 14,
+      "versionName": "1.13",
+      "date": "2026-12-15",
+      "note": "彻底修画面暗：测光目标修正 + 曝光总量闭环 + 实时读数 + 参数回读；CameraX 1.6.2",
+      "file": "versions/v1.13.apk"
+    },
+    {
+      "versionCode": 13,
+      "versionName": "1.12",
+      "date": "2026-12-15",
+      "note": "修计时器重叠；修 payload 截断；回传预热",
+      "file": "versions/v1.12.apk"
+    },
+    {
+      "versionCode": 12,
+      "versionName": "1.11",
+      "date": "2026-12-15",
+      "note": "录制计时器；诊断回传按钮与状态反馈；修复接收端失效",
+      "file": "versions/v1.11.apk"
+    },
+    {
+      "versionCode": 11,
+      "versionName": "1.10",
+      "date": "2026-12-15",
+      "note": "修按钮重叠；新增正式图标",
+      "file": "versions/v1.10.apk"
+    },
+    {
+      "versionCode": 10,
+      "versionName": "1.9",
+      "date": "2026-12-15",
+      "note": "画面提亮（自动测光）；主界面回看播放",
+      "file": "versions/v1.9.apk"
+    },
+    {
+      "versionCode": 9,
+      "versionName": "1.8",
+      "date": "2026-12-15",
+      "note": "CameraX 重做取景与录制；真锁短快门；恢复声音；新增诊断回传",
+      "file": "versions/v1.8.apk"
+    },
+    {
+      "versionCode": 8,
+      "versionName": "1.7",
+      "date": "2026-12-15",
+      "note": "取景方向按官方做法重做；避开状态栏；默认更亮（实测仍黑屏、按钮不可点，已由 v1.8 修复）",
+      "file": "versions/v1.7.apk"
+    },
+    {
+      "versionCode": 7,
+      "versionName": "1.6",
+      "date": "2026-12-15",
+      "note": "修复取景旋转与压扁；提升亮度；方向/亮度/适配可调",
+      "file": "versions/v1.6.apk"
+    },
+    {
+      "versionCode": 6,
+      "versionName": "1.5",
+      "date": "2026-12-15",
+      "note": "修复取景黑屏；右上角新增三点菜单",
+      "file": "versions/v1.5.apk"
+    },
+    {
+      "versionCode": 5,
+      "versionName": "1.4",
+      "date": "2026-12-15",
+      "note": "内置自动更新系统",
+      "file": "versions/v1.4.apk"
+    },
+    {
+      "versionCode": 4,
+      "versionName": "1.3",
+      "date": "2026-12-15",
+      "note": "修复录制中相机错误导致的按钮卡死与黑屏",
+      "file": "versions/v1.3.apk"
+    },
+    {
+      "versionCode": 3,
+      "versionName": "1.2",
+      "date": "2026-12-15",
+      "note": "修复按钮不可点、取景方向、亮度自动测光",
+      "file": "versions/v1.2.apk"
+    },
+    {
+      "versionCode": 2,
+      "versionName": "1.1",
+      "date": "2026-12-15",
+      "note": "修复启动卡住，错误可见化",
+      "file": "versions/v1.1.apk"
+    },
+    {
+      "versionCode": 1,
+      "versionName": "1.0",
+      "date": "2026-12-15",
+      "note": "首个版本：30fps 锁帧 + 2ms 快门",
+      "file": "versions/v1.0.apk"
+    }
+  ]
+}

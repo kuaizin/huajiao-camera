@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FileProvider 的共享路径表。
+
+  分享给微信/微博这类外部应用时，Android 7 以后禁止把 file:// 直接交给对方，
+  必须用 content:// URI 并临时授权。所以本 App 把要分享的视频复制一份到
+  cacheDir/share/ 下，再由 FileProvider 以 content:// 暴露出去。
+
+  只开放 share 这一个子目录，不把整个 cacheDir 暴露出去 ——
+  授权出去的 URI 有效期只有本次分享，没必要给更大的口子。
+-->
+<paths>
+    <cache-path
+        name="shared_videos"
+        path="share/" />
+</paths>

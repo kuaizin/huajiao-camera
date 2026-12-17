@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="record_red">#FF3B30</color>
+    <!-- 启动图标的背景色，和生成图的四角取样一致，视觉上无缝 -->
+    <color name="icon_bg">#1A1A25</color>
+</resources>

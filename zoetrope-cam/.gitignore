@@ -1,0 +1,12 @@
+# 签名密钥与口令：绝对不能进版本库，务必离线备份
+keystore.properties
+keystore/
+*.jks
+*.keystore
+
+# 构建产物
+build/
+.gradle/
+local.properties
+*.apk
+*.aab

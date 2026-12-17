@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 诊断与回传对话框
+     用户反馈：之前用 setItems 列表项，没有真正的按钮，也没有"回传是否成功"的确定性提示。
+     这里改成显式按钮 + 状态文字 + 进度指示：
+       - 状态区实时显示「未回传 / 回传中 / 已回传（服务端已收到）/ 回传失败（原因）」
+       - 回传期间按钮置灰、显示进度条，杜绝"不知道在不在进行中"
+       - 失败时把服务端返回的原文直接摊给用户看
+
+     v1.26 新增「开发者通道」：
+       - 原始录像回传要走一条单独的路，普通用户不该碰得到（里面是用户的拍摄内容）
+       - 因此加一道开发者口令锁：口令不在 App 里，由服务器判定，App 只负责转发
+       - 解锁后才展开上传面板（最近一次录制 / 从相册选择 / 进度）
+     整个内容套了 ScrollView：加了开发者区之后弹窗变高，小屏机不能被截断 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="22dp"
+    android:paddingRight="22dp"
+    android:paddingTop="6dp"
+    android:paddingBottom="8dp">
+
+    <!-- 状态区 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/diag_status_bg"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/diag_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="状态：尚未回传"
+            android:textColor="#E8E8EA"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/diag_detail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:minHeight="18dp"
+            android:text="报告包含设备信息、相机能力参数、完整状态时间线与异常堆栈。"
+            android:textColor="#9EA0A6"
+            android:textSize="12sp" />
+
+        <ProgressBar
+            android:id="@+id/diag_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginTop="10dp"
+            android:indeterminate="true"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- 主操作：回传给开发者 -->
+    <Button
+        android:id="@+id/diag_upload"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/diag_btn_primary"
+        android:text="回传给开发者"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp" />
+
+    <!-- 兜底操作 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/diag_copy"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/diag_btn_secondary"
+            android:text="复制报告"
+            android:textColor="#E8E8EA"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/diag_share"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:layout_marginLeft="6dp"
+            android:background="@drawable/diag_btn_secondary"
+            android:text="分享报告"
+            android:textColor="#E8E8EA"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- ============ 开发者通道（v1.26） ============ -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:layout_marginTop="16dp"
+        android:background="#3A3E46" />
+
+    <TextView
+        android:id="@+id/dev_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="开发者通道"
+        android:textColor="#F0B429"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/dev_desc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="回传原始录像文件（不压缩、不转码）。仅开发者可用，需要口令解锁。"
+        android:textColor="#9EA0A6"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/dev_base"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="10dp"
+        android:autofillHints=""
+        android:background="@drawable/diag_input_bg"
+        android:hint="开发者服务器地址，例如 192.168.50.139:8730"
+        android:importantForAutofill="no"
+        android:inputType="textUri"
+        android:maxLines="1"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:textColor="#E8E8EA"
+        android:textColorHint="#6E7278"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/dev_use_lan"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:layout_marginRight="6dp"
+            android:background="@drawable/diag_btn_secondary"
+            android:text="填局域网直传地址"
+            android:textColor="#E8E8EA"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/dev_use_cloud"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:layout_marginLeft="6dp"
+            android:background="@drawable/diag_btn_secondary"
+            android:text="填公网服务器地址"
+            android:textColor="#E8E8EA"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/dev_code"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="8dp"
+        android:autofillHints=""
+        android:background="@drawable/diag_input_bg_locked"
+        android:hint="开发者口令"
+        android:importantForAutofill="no"
+        android:inputType="textPassword"
+        android:maxLines="1"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:textColor="#E8E8EA"
+        android:textColorHint="#6E7278"
+        android:textSize="13sp" />
+
+    <Button
+        android:id="@+id/dev_unlock"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/diag_btn_dev"
+        android:text="验证口令并解锁"
+        android:textColor="#F0B429"
+        android:textSize="14sp" />
+
+    <!-- 解锁后才显示 -->
+    <LinearLayout
+        android:id="@+id/dev_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/dev_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/diag_status_bg"
+            android:padding="12dp"
+            android:textColor="#9EA0A6"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/dev_target"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="待回传：最近一次录制"
+            android:textColor="#E8E8EA"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/dev_upload"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:layout_marginRight="6dp"
+                android:background="@drawable/diag_btn_secondary"
+                android:text="回传最近一次录制"
+                android:textColor="#E8E8EA"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/dev_pick"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:layout_marginLeft="6dp"
+                android:background="@drawable/diag_btn_secondary"
+                android:text="从相册选择…"
+                android:textColor="#E8E8EA"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/dev_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginTop="8dp"
+            android:max="100"
+            android:progress="0"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/diag_close"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/diag_btn_secondary"
+        android:text="关闭"
+        android:textColor="#9EA0A6"
+        android:textSize="14sp" />
+
+</LinearLayout>
+</ScrollView>

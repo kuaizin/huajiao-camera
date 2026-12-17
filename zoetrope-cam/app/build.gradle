@@ -1,0 +1,130 @@
+plugins {
+    id 'com.android.application'
+}
+
+// ---------------------------------------------------------------------------
+// 上架签名配置
+//
+// keystore.properties 不进版本库（见 .gitignore），里面是密钥库路径与口令。
+// 两把密钥的分工：
+//   appSigning  应用签名密钥 —— 登记到 Play「应用签名」后，商店发给用户的包用它签。
+//                          与直连渠道用同一把密钥，用户从直装版切到商店版可原地覆盖升级。
+//   playUpload  上传密钥     —— 只用来签「上传到 Play 管理中心的那一个 AAB」。
+//                          Google 用它验证上传者身份，丢了就无法再上传新版本，必须离线备份。
+// ---------------------------------------------------------------------------
+def ksFile = rootProject.file('keystore.properties')
+def ks = new Properties()
+if (ksFile.exists()) {
+    ksFile.withInputStream { ks.load(it) }
+} else {
+    logger.warn('[zoetrope] 未找到 keystore.properties：play 变体无法签名，direct 变体仍用调试签名')
+}
+
+android {
+    namespace 'com.kuaizi.zoetrope'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.kuaizi.zoetropecam'
+        minSdk 26
+        // Google Play 自 2026-08-31 起要求新应用与应用更新以 API 36 为目标平台
+        targetSdk 36
+        versionCode 33
+        versionName '2.0'
+        buildConfigField 'boolean', 'PLAY_BUILD', 'false'
+        buildConfigField 'boolean', 'MYAPP_BUILD', 'false'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        appSigning {
+            if (ks.containsKey('storeFile')) {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+        playUpload {
+            if (ks.containsKey('uploadStoreFile')) {
+                storeFile rootProject.file(ks['uploadStoreFile'])
+                storePassword ks['uploadStorePassword']
+                keyAlias ks['uploadKeyAlias']
+                keyPassword ks['uploadKeyPassword']
+            }
+        }
+    }
+
+    // 两条分发渠道：同一份代码，两种打包策略
+    flavorDimensions += 'distribution'
+    productFlavors {
+        // 直连分发版：官网下载 / 二维码直装。保留自更新与 REQUEST_INSTALL_PACKAGES。
+        direct {
+            dimension 'distribution'
+            buildConfigField 'boolean', 'PLAY_BUILD', 'false'
+            buildConfigField 'boolean', 'MYAPP_BUILD', 'false'
+            // 历史发布包（v1.0~v1.13）都是调试签名的，沿用同一把密钥，
+            // 已安装用户才能原地升级；换成新密钥会报「安装包签名冲突」。
+            signingConfig signingConfigs.debug
+        }
+        // Play 商店版：移除 REQUEST_INSTALL_PACKAGES（Google Play 政策规定，
+        // 只有「安装其他应用」属于核心功能的应用才能申请该权限，自更新不算），
+        // 「检查更新」改为跳转商店页面。
+        play {
+            dimension 'distribution'
+            buildConfigField 'boolean', 'PLAY_BUILD', 'true'
+            buildConfigField 'boolean', 'MYAPP_BUILD', 'false'
+            signingConfig signingConfigs.playUpload
+        }
+        // 应用宝（腾讯）商店版：同样禁止自更新（国内商店审核规范），
+        // 用 appSigning 正式密钥签名。
+        //
+        // 注意：直连版沿用的是历史调试签名（v1.0~v1.13 起就是它），
+        // 应用宝版用的是正式密钥，两者**不通用** —— 从直装版切到应用宝版
+        // 需要卸载后重装。这与 Play 版用上传密钥的情况一致：
+        // 各渠道独立签名，避免一把密钥泄露影响全局。
+        myapp {
+            dimension 'distribution'
+            buildConfigField 'boolean', 'PLAY_BUILD', 'false'
+            buildConfigField 'boolean', 'MYAPP_BUILD', 'true'
+            signingConfig signingConfigs.appSigning
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+            // 这里刻意不声明 signingConfig：AGP 的属性合并优先级是
+            // 「buildType 的显式值 > productFlavor 的显式值」。一旦在这里写死
+            // signingConfig，direct 变体也会被签成上传密钥，与线上 v1.0~v1.13 的
+            // 调试签名不一致，已安装用户直接装不上（INSTALL_FAILED_UPDATE_INCOMPATIBLE）。
+            // 签名统一交给各 flavor 决定：
+            //   direct → 调试密钥（与历史版本一致，可原地升级）
+            //   play   → 上传密钥（Play 校验上传者身份用）
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // CameraX：官方实现取景旋转、比例适配与录制，替代手写变换矩阵
+    // 1.6.x 起底层换成 CameraPipe —— 与 Pixel 相机同源的现代相机栈
+    implementation 'androidx.camera:camera-core:1.6.2'
+    implementation 'androidx.camera:camera-camera2:1.6.2'
+    implementation 'androidx.camera:camera-lifecycle:1.6.2'
+    implementation 'androidx.camera:camera-video:1.6.2'
+    implementation 'androidx.camera:camera-view:1.6.2'
+    // CameraX 需要 LifecycleOwner 宿主
+    implementation 'androidx.activity:activity:1.9.3'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.8.7'
+}
