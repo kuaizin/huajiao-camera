@@ -94,18 +94,8 @@
             android:textSize="11sp"
             android:visibility="gone" />
 
-        <ImageButton
-            android:id="@+id/menu_btn"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_alignParentTop="true"
-            android:layout_alignParentRight="true"
-            android:layout_marginTop="12dp"
-            android:layout_marginRight="12dp"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="菜单"
-            android:src="@android:drawable/ic_menu_more"
-            android:tint="#FFFFFF" />
+        <!-- v2.2：默认这颗是拍摄界面里的快门；v2.3 起 menu_btn 挪到根布局最上层，
+             首页 / 拍摄 / 我的 / 详情 / 回看都能看到同一个设置菜单入口。 -->
 
         <!-- v2.2：原先这里另有一颗独立的大快门按钮，和底部导航中间的「拍摄」并排出现、
              两个红圈挨着，既重复又难看。现在拍摄键本体并入底部导航中间那一格（nav_capture 里的 btn），
@@ -257,6 +247,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginRight="44dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -534,12 +525,29 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/mine_select_btn"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="点缩略图回看"
-                    android:textColor="#7C8696"
-                    android:textSize="12sp" />
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingLeft="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingRight="2dp"
+                    android:paddingBottom="8dp"
+                    android:text="选择"
+                    android:textColor="#8FD6FF"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
             </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="点缩略图回看；长按或点「选择」可多选、删除"
+                android:textColor="#6F7888"
+                android:textSize="11.5sp" />
 
             <TextView
                 android:id="@+id/mine_empty"
@@ -756,6 +764,74 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- ===================== 「我的」多选操作条（仅选择模式 + 我的页显示） ===================== -->
+    <LinearLayout
+        android:id="@+id/mine_sel_bar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        android:layout_marginBottom="78dp"
+        android:background="@drawable/sel_bar_bg"
+        android:elevation="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="14dp"
+        android:paddingRight="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/mine_sel_count"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="已选 0 个"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/mine_sel_all"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:background="@drawable/sel_action_btn"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:text="全选"
+            android:textColor="#FFFFFF"
+            android:textSize="12.5sp" />
+
+        <Button
+            android:id="@+id/mine_sel_delete"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginLeft="6dp"
+            android:background="@drawable/sel_delete_btn"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:text="删除"
+            android:textColor="#FFFFFF"
+            android:textSize="12.5sp" />
+
+        <Button
+            android:id="@+id/mine_sel_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginLeft="6dp"
+            android:background="@drawable/sel_action_btn"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:text="取消"
+            android:textColor="#FFFFFF"
+            android:textSize="12.5sp" />
+    </LinearLayout>
+
     <!-- ===================== 动画胶详情页（全屏，盖在导航栏之上） ===================== -->
     <LinearLayout
         android:id="@+id/detail_overlay"
@@ -893,5 +969,19 @@
             </LinearLayout>
         </ScrollView>
     </LinearLayout>
+
+    <!-- ===================== 设置菜单入口（根布局最上层：所有界面都显示） ===================== -->
+    <ImageButton
+        android:id="@+id/menu_btn"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="12dp"
+        android:layout_marginRight="12dp"
+        android:background="@drawable/menu_btn_bg"
+        android:contentDescription="菜单"
+        android:src="@android:drawable/ic_menu_more"
+        android:tint="#FFFFFF" />
 
 </RelativeLayout>

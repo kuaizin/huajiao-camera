@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#33FFFFFF">
+    <item>
+        <shape android:shape="oval">
+            <!-- 首页/拍摄/我的/详情/回看都会显示，加一层浅黑底保证压在浅色封面图上也能看清白色图标 -->
+            <solid android:color="#55000000" />
+        </shape>
+    </item>
+</ripple>

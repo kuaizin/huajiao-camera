@@ -385,6 +385,29 @@ public class MainActivity extends ComponentActivity implements View.OnClickListe
     private TextView mineCount;
     private TextView mineDuration;
     private TextView mineEmpty;
+
+    // ===== v2.3 「我的」视频多选 / 删除 =====
+    /** 是否处于多选模式（点「选择」或长按缩略图进入）。 */
+    private boolean mineSelecting = false;
+    /** 已选视频的 uri 字符串集合。 */
+    private final java.util.LinkedHashSet<String> mineSelected = new java.util.LinkedHashSet<>();
+    /** 最近一次渲染到「我的」网格的数据（切换选择状态时不用重新查相册）。 */
+    private java.util.List<Uri> mineUris = new java.util.ArrayList<>();
+    private java.util.List<Long> mineDurs = new java.util.ArrayList<>();
+    private java.util.List<Bitmap> mineThumbs = new java.util.ArrayList<>();
+    private long mineTotalMs = 0L;
+    private LinearLayout mineSelBar;
+    private TextView mineSelCount;
+    private TextView mineSelectBtn;
+    private Button mineSelAll;
+    private Button mineSelDelete;
+    private Button mineSelCancel;
+    private static final int REQ_DELETE_MEDIA = 1002;
+    /** Android 10 逐个删时用的待处理队列。 */
+    private java.util.List<Uri> pendingDeleteUris;
+    private int pendingDeleteIndex = 0;
+    private boolean pendingDeleteAny = false;
+
     /** 当前目标帧率。默认 60（连续动画），用户可切回 30（锁相走马灯）。 */
     private int targetFps = FPS_SMOOTH;
 
@@ -2939,6 +2962,8 @@ public class MainActivity extends ComponentActivity implements View.OnClickListe
                             } else if (replayOverlay != null
                                     && replayOverlay.getVisibility() == View.VISIBLE) {
                                 closeReplay();
+                            } else if (mineSelecting && currentTab == TAB_MINE) {
+                                exitSelectionMode();
                             } else if (currentTab == TAB_CAMERA || currentTab == TAB_MINE) {
                                 switchTab(TAB_HOME);
                             } else {
@@ -3693,6 +3718,17 @@ public class MainActivity extends ComponentActivity implements View.OnClickListe
         mineCount = findViewById(R.id.mine_count);
         mineDuration = findViewById(R.id.mine_duration);
         mineEmpty = findViewById(R.id.mine_empty);
+        mineSelBar = findViewById(R.id.mine_sel_bar);
+        mineSelCount = findViewById(R.id.mine_sel_count);
+        mineSelectBtn = findViewById(R.id.mine_select_btn);
+        mineSelAll = findViewById(R.id.mine_sel_all);
+        mineSelDelete = findViewById(R.id.mine_sel_delete);
+        mineSelCancel = findViewById(R.id.mine_sel_cancel);
+
+        if (mineSelectBtn != null) mineSelectBtn.setOnClickListener(v -> enterSelectionMode());
+        if (mineSelAll != null) mineSelAll.setOnClickListener(v -> toggleSelectAll());
+        if (mineSelDelete != null) mineSelDelete.setOnClickListener(v -> confirmDeleteSelected());
+        if (mineSelCancel != null) mineSelCancel.setOnClickListener(v -> exitSelectionMode());
 
         navHome.setOnClickListener(v -> switchTab(TAB_HOME));
         navCapture.setOnClickListener(v -> switchTab(TAB_CAMERA));
@@ -3736,6 +3772,9 @@ public class MainActivity extends ComponentActivity implements View.OnClickListe
                 return;
             }
             releaseCamera();
+        }
+        if (currentTab == TAB_MINE && tab != TAB_MINE) {
+            exitSelectionMode();
         }
         currentTab = tab;
         screenHome.setVisibility(tab == TAB_HOME ? View.VISIBLE : View.GONE);
@@ -3976,53 +4015,305 @@ public class MainActivity extends ComponentActivity implements View.OnClickListe
     private void renderMyVideos(java.util.List<Uri> uris, java.util.List<Long> durs,
                                 java.util.List<Bitmap> thumbs, long totalMs) {
         if (mineGrid == null || mineCount == null) return;
+        mineUris = uris;
+        mineDurs = durs;
+        mineThumbs = thumbs;
+        mineTotalMs = totalMs;
+        // 已不在相册里的视频从选中集合剔除
+        if (!mineSelected.isEmpty()) {
+            java.util.Set<String> alive = new java.util.HashSet<>();
+            for (Uri u : uris) alive.add(u.toString());
+            mineSelected.retainAll(alive);
+        }
+        boolean empty = uris.isEmpty();
+        if (empty) {
+            mineSelecting = false;
+            mineSelected.clear();
+        }
         mineGrid.removeAllViews();
         mineCount.setText(String.valueOf(uris.size()));
         mineDuration.setText(formatTotalDuration(totalMs));
-        boolean empty = uris.isEmpty();
         if (mineEmpty != null) mineEmpty.setVisibility(empty ? View.VISIBLE : View.GONE);
         mineGrid.setVisibility(empty ? View.GONE : View.VISIBLE);
-        if (empty) return;
+        if (!empty) {
+            int gap = dp(5);
+            int colW = (getResources().getDisplayMetrics().widthPixels - dp(32) - gap * 2) / 2;
+            if (colW < dp(80)) colW = dp(80);
 
-        int gap = dp(5);
-        int colW = (getResources().getDisplayMetrics().widthPixels - dp(32) - gap * 2) / 2;
-        if (colW < dp(80)) colW = dp(80);
+            for (int i = 0; i < uris.size(); i++) {
+                final Uri u = uris.get(i);
+                FrameLayout cell = new FrameLayout(this);
+                cell.setBackgroundResource(R.drawable.thumb_bg);
+                cell.setClickable(true);
+                cell.setFocusable(true);
 
-        for (int i = 0; i < uris.size(); i++) {
-            final Uri u = uris.get(i);
-            FrameLayout cell = new FrameLayout(this);
-            cell.setBackgroundResource(R.drawable.thumb_bg);
-            cell.setClickable(true);
-            cell.setFocusable(true);
+                ImageView iv = new ImageView(this);
+                iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                Bitmap bmp = thumbs.get(i);
+                if (bmp != null) iv.setImageBitmap(bmp);
+                cell.addView(iv, new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
-            ImageView iv = new ImageView(this);
-            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            Bitmap bmp = thumbs.get(i);
-            if (bmp != null) iv.setImageBitmap(bmp);
-            cell.addView(iv, new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+                TextView badge = new TextView(this);
+                badge.setText("▶ " + formatVideoDuration(durs.get(i)));
+                badge.setTextColor(0xFFFFFFFF);
+                badge.setTextSize(11f);
+                badge.setBackgroundResource(R.drawable.video_badge_bg);
+                badge.setPadding(dp(6), dp(2), dp(6), dp(2));
+                FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                        android.view.Gravity.BOTTOM | android.view.Gravity.RIGHT);
+                blp.setMargins(dp(6), dp(6), dp(6), dp(6));
+                cell.addView(badge, blp);
 
-            TextView badge = new TextView(this);
-            badge.setText("▶ " + formatVideoDuration(durs.get(i)));
-            badge.setTextColor(0xFFFFFFFF);
-            badge.setTextSize(11f);
-            badge.setBackgroundResource(R.drawable.video_badge_bg);
-            badge.setPadding(dp(6), dp(2), dp(6), dp(2));
-            FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
-                    android.view.Gravity.BOTTOM | android.view.Gravity.RIGHT);
-            blp.setMargins(dp(6), dp(6), dp(6), dp(6));
-            cell.addView(badge, blp);
+                // 选择指示圈（左上角，第 3 个子视图；refreshChecks 按位置找它）
+                TextView check = new TextView(this);
+                check.setGravity(android.view.Gravity.CENTER);
+                check.setTextColor(0xFFFFFFFF);
+                check.setTextSize(13f);
+                check.setTypeface(null, android.graphics.Typeface.BOLD);
+                check.setVisibility(mineSelecting ? View.VISIBLE : View.GONE);
+                applyCheckState(check, mineSelected.contains(u.toString()));
+                FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(
+                        dp(24), dp(24),
+                        android.view.Gravity.TOP | android.view.Gravity.LEFT);
+                clp.setMargins(dp(6), dp(6), 0, 0);
+                cell.addView(check, clp);
 
-            cell.setOnClickListener(v -> playVideo(u, false));
+                // 平时点开回看；选择模式下点一下勾选/取消；长按任意一项进入多选
+                cell.setOnClickListener(v -> {
+                    if (mineSelecting) {
+                        toggleSelected(u);
+                    } else {
+                        playVideo(u, false);
+                    }
+                });
+                cell.setOnLongClickListener(v -> {
+                    if (!mineSelecting) enterSelectionMode();
+                    toggleSelected(u);
+                    return true;
+                });
 
-            GridLayout.LayoutParams gp = new GridLayout.LayoutParams();
-            gp.width = 0;
-            gp.height = colW;
-            gp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
-            gp.setMargins(gap, gap, gap, gap);
-            mineGrid.addView(cell, gp);
+                GridLayout.LayoutParams gp = new GridLayout.LayoutParams();
+                gp.width = 0;
+                gp.height = colW;
+                gp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
+                gp.setMargins(gap, gap, gap, gap);
+                mineGrid.addView(cell, gp);
+            }
         }
+        updateSelectionUi();
+    }
+
+    // ---------- v2.3 「我的」视频多选 / 删除 ----------
+
+    private void applyCheckState(TextView check, boolean on) {
+        if (check == null) return;
+        check.setBackgroundResource(on ? R.drawable.sel_circle_on : R.drawable.sel_circle_off);
+        check.setText(on ? "✓" : "");
+    }
+
+    /** 进入多选模式：显示每格左上角的勾选圈，底部弹「已选 N 个 / 全选 / 删除 / 取消」操作条。 */
+    private void enterSelectionMode() {
+        if (currentTab != TAB_MINE || mineSelecting) return;
+        if (mineUris == null || mineUris.isEmpty()) return;
+        mineSelecting = true;
+        mineSelected.clear();
+        refreshChecks();
+        updateSelectionUi();
+    }
+
+    /** 退出多选模式：清空选中、隐藏勾选圈与操作条。 */
+    private void exitSelectionMode() {
+        if (!mineSelecting && mineSelected.isEmpty()) {
+            updateSelectionUi();
+            return;
+        }
+        mineSelecting = false;
+        mineSelected.clear();
+        refreshChecks();
+        updateSelectionUi();
+    }
+
+    /** 勾选 / 取消某一个视频。 */
+    private void toggleSelected(Uri u) {
+        String key = u.toString();
+        if (!mineSelected.remove(key)) mineSelected.add(key);
+        refreshChecks();
+        updateSelectionUi();
+    }
+
+    /** 全选 / 取消全选。 */
+    private void toggleSelectAll() {
+        if (!mineSelecting || mineUris == null) return;
+        if (!mineUris.isEmpty() && mineSelected.size() >= mineUris.size()) {
+            mineSelected.clear();
+        } else {
+            for (Uri u : mineUris) mineSelected.add(u.toString());
+        }
+        refreshChecks();
+        updateSelectionUi();
+    }
+
+    /** 按当前选中集合刷新所有格子的勾选圈（仅 60 个以内，开销很小）。 */
+    private void refreshChecks() {
+        if (mineGrid == null || mineUris == null) return;
+        int n = Math.min(mineGrid.getChildCount(), mineUris.size());
+        for (int i = 0; i < n; i++) {
+            View cell = mineGrid.getChildAt(i);
+            if (cell instanceof FrameLayout && ((FrameLayout) cell).getChildCount() > 2) {
+                View c = ((FrameLayout) cell).getChildAt(2);
+                if (c instanceof TextView) {
+                    TextView check = (TextView) c;
+                    check.setVisibility(mineSelecting ? View.VISIBLE : View.GONE);
+                    applyCheckState(check, mineSelected.contains(mineUris.get(i).toString()));
+                }
+            }
+        }
+    }
+
+    /** 刷新操作条文字 / 按钮可用状态，以及列表标题右侧「选择」入口。 */
+    private void updateSelectionUi() {
+        int n = mineSelected.size();
+        int total = mineUris == null ? 0 : mineUris.size();
+        boolean showBar = mineSelecting && currentTab == TAB_MINE;
+        if (mineSelBar != null) {
+            mineSelBar.setVisibility(showBar ? View.VISIBLE : View.GONE);
+        }
+        if (mineSelCount != null) mineSelCount.setText("已选 " + n + " 个");
+        if (mineSelAll != null) {
+            boolean all = n > 0 && n >= total;
+            mineSelAll.setText(all ? "取消全选" : "全选");
+        }
+        if (mineSelDelete != null) {
+            mineSelDelete.setEnabled(n > 0);
+            mineSelDelete.setAlpha(n > 0 ? 1f : 0.45f);
+            mineSelDelete.setText(n > 0 ? "删除 (" + n + ")" : "删除");
+        }
+        if (mineSelectBtn != null) {
+            // 有视频且不在选择模式时才显示「选择」；空白页不显示
+            mineSelectBtn.setVisibility(total > 0 && !mineSelecting ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    /** 删除前二次确认（删除后视频不进回收站，无法恢复）。 */
+    private void confirmDeleteSelected() {
+        final java.util.List<Uri> targets = new java.util.ArrayList<>();
+        if (mineUris != null) {
+            for (Uri u : mineUris) {
+                if (mineSelected.contains(u.toString())) targets.add(u);
+            }
+        }
+        if (targets.isEmpty()) return;
+        new AlertDialog.Builder(this)
+                .setTitle("删除选中的 " + targets.size() + " 个视频？")
+                .setMessage("视频会从手机相册里永久删除，删除后无法恢复。")
+                .setNegativeButton("取消", null)
+                .setPositiveButton("删除", (d, w) -> deleteVideos(targets))
+                .show();
+    }
+
+    /**
+     * 真正删除视频。
+     *
+     * <p>Android 11+（API 30）走系统 {@link MediaStore#createDeleteRequest}：
+     * 由系统弹一次确认框，用户点允许后统一删除（跨应用归属的视频也能删）。
+     * Android 10 逐条删自己创建的视频，遇到其他归属的用
+     * {@code RecoverableSecurityException} 逐条请系统确认。
+     */
+    private void deleteVideos(java.util.List<Uri> targets) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            try {
+                android.app.PendingIntent pi = MediaStore.createDeleteRequest(
+                        getContentResolver(), targets);
+                startIntentSenderForResult(pi.getIntentSender(), REQ_DELETE_MEDIA,
+                        null, 0, 0, 0);
+            } catch (Throwable t) {
+                Diagnostics.error("我的-删除", t);
+                toast("删除失败：" + shortError(t));
+            }
+            return;
+        }
+        deleteNextQ(targets, 0, false);
+    }
+
+    /** Android 10 及以下：逐条删除，能直删就直删，需要授权就拉起系统确认。 */
+    private void deleteNextQ(java.util.List<Uri> targets, int index, boolean anyDeleted) {
+        if (targets == null) {
+            onDeleteFinished(false);
+            return;
+        }
+        while (index < targets.size()) {
+            Uri u = targets.get(index);
+            try {
+                getContentResolver().delete(u, null, null);
+                anyDeleted = true;
+                index++;
+            } catch (SecurityException se) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+                        && se instanceof android.app.RecoverableSecurityException) {
+                    pendingDeleteUris = new java.util.ArrayList<>(targets);
+                    pendingDeleteIndex = index;
+                    pendingDeleteAny = anyDeleted;
+                    try {
+                        android.app.PendingIntent pi =
+                                ((android.app.RecoverableSecurityException) se)
+                                        .getUserAction().getActionIntent();
+                        startIntentSenderForResult(pi.getIntentSender(), REQ_DELETE_MEDIA,
+                                null, 0, 0, 0);
+                        return;
+                    } catch (Throwable t) {
+                        Diagnostics.error("我的-删除", t);
+                        break;
+                    }
+                }
+                Diagnostics.log("我的-删除", "跳过无权删除的视频：" + shortError(se));
+                index++;
+            } catch (Throwable t) {
+                Diagnostics.error("我的-删除", t);
+                index++;
+            }
+        }
+        onDeleteFinished(anyDeleted);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQ_DELETE_MEDIA) return;
+        if (resultCode != RESULT_OK) {
+            boolean reload = pendingDeleteAny;
+            pendingDeleteUris = null;
+            pendingDeleteAny = false;
+            toast("已取消删除");
+            if (reload) refreshMine();
+            return;
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R && pendingDeleteUris != null) {
+            java.util.List<Uri> rest = pendingDeleteUris;
+            int next = pendingDeleteIndex + 1;
+            pendingDeleteUris = null;
+            pendingDeleteAny = false;
+            // 刚才那条已获系统确认删除，所以 anyDeleted 一定为 true
+            deleteNextQ(rest, next, true);
+        } else {
+            onDeleteFinished(true);
+        }
+    }
+
+    /** 删除流程结束：退出多选、清空勾选、按相册最新内容重新铺列表。 */
+    private void onDeleteFinished(boolean anyDeleted) {
+        pendingDeleteUris = null;
+        pendingDeleteAny = false;
+        mineSelecting = false;
+        mineSelected.clear();
+        refreshChecks();
+        updateSelectionUi();
+        if (anyDeleted) {
+            Diagnostics.log("我的-删除", "已删除所选视频");
+            toast("已删除");
+        }
+        refreshMine();
     }
 
     private String formatVideoDuration(long ms) {
@@ -4111,6 +4402,13 @@ public class MainActivity extends ComponentActivity implements View.OnClickListe
         // 底部导航栏让出系统手势区；首页 / 我的 / 详情页顶部避开状态栏
         if (navBar != null) {
             navBar.setPadding(0, 0, 0, bottomInset);
+        }
+        // 「我的」多选操作条压在底部导航栏上方
+        if (mineSelBar != null) {
+            RelativeLayout.LayoutParams sp =
+                    (RelativeLayout.LayoutParams) mineSelBar.getLayoutParams();
+            sp.bottomMargin = dp(64 + 12) + bottomInset;
+            mineSelBar.setLayoutParams(sp);
         }
         if (screenHome != null) {
             screenHome.setPadding(0, topInset, 0, 0);

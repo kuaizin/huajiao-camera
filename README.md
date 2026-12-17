@@ -4,7 +4,7 @@
 
 把唱片放上唱机，打开画胶相机对准它，App 按走马灯节奏（30fps 锁相档，或 60fps 连续动画档）拍摄并录制，画面里的图案就会「活」起来，像一段循环动画。视频自动存进相册。
 
-当前版本：**v2.2**（versionCode 35）· 包名 `com.kuaizi.zoetropecam` · minSdk 26 / targetSdk 36
+当前版本：**v2.3**（versionCode 36）· 包名 `com.kuaizi.zoetropecam` · minSdk 26 / targetSdk 36
 
 ## 主要功能
 

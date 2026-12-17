@@ -29,8 +29,8 @@ android {
         minSdk 26
         // Google Play 自 2026-08-31 起要求新应用与应用更新以 API 36 为目标平台
         targetSdk 36
-        versionCode 35
-        versionName '2.2'
+        versionCode 36
+        versionName '2.3'
         buildConfigField 'boolean', 'PLAY_BUILD', 'false'
         buildConfigField 'boolean', 'MYAPP_BUILD', 'false'
     }
